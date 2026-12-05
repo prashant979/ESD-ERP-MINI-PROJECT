@@ -1,0 +1,46 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 804 >>
+stream
+BT /F1 22 Tf 72 740 Td (Nikhil Verma) Tj ET
+BT /F1 11 Tf 72 705 Td (IMT2022007  |  nikhil.verma@iiitb.ac.in) Tj ET
+BT /F1 11 Tf 72 687 Td () Tj ET
+BT /F1 13 Tf 72 669 Td (EDUCATION) Tj ET
+BT /F1 11 Tf 72 645 Td (iMTech ECE, IIIT Bangalore  \(graduating 2027\)) Tj ET
+BT /F1 13 Tf 72 627 Td (CGPA: 7.80 / 10) Tj ET
+BT /F1 11 Tf 72 603 Td (Specialisation: Networking & Communication) Tj ET
+BT /F1 11 Tf 72 585 Td () Tj ET
+BT /F1 13 Tf 72 567 Td (SKILLS) Tj ET
+BT /F1 11 Tf 72 543 Td (Java, Spring Boot, React, SQL, Data Structures) Tj ET
+BT /F1 11 Tf 72 525 Td () Tj ET
+BT /F1 13 Tf 72 507 Td (PROJECTS) Tj ET
+BT /F1 11 Tf 72 483 Td (Academic ERP - Placement module \(Spring Boot + React + MySQL\)) Tj ET
+BT /F1 11 Tf 72 465 Td () Tj ET
+BT /F1 11 Tf 72 447 Td (Sample CV generated for demo purposes.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001096 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1166
+%%EOF
