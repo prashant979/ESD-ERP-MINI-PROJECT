@@ -1,7 +1,13 @@
 package com.esd.erp.service;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import com.esd.erp.dto.EmployeeResponse;
 import com.esd.erp.dto.LoginResponse;
+import com.esd.erp.dto.RefreshTokenResponse;
 import com.esd.erp.entity.Department;
 import com.esd.erp.entity.Employee;
 import com.esd.erp.exception.ForbiddenException;
@@ -10,13 +16,11 @@ import com.esd.erp.repository.EmployeeRepository;
 import com.esd.erp.security.GoogleTokenVerifier;
 import com.esd.erp.security.GoogleTokenVerifier.GoogleUser;
 import com.esd.erp.security.JwtService;
+import com.esd.erp.security.RefreshTokenService;
 import com.esd.erp.security.TokenDenylist;
+
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 /**
  * Login flow:
@@ -34,18 +38,22 @@ public class AuthService {
     private final GoogleTokenVerifier googleTokenVerifier;
     private final JwtService jwtService;
     private final TokenDenylist tokenDenylist;
+    private final RefreshTokenService refreshTokenService;
 
     public AuthService(EmployeeRepository employeeRepository,
                        GoogleTokenVerifier googleTokenVerifier,
                        JwtService jwtService,
-                       TokenDenylist tokenDenylist) {
+                       TokenDenylist tokenDenylist,
+                       RefreshTokenService refreshTokenService) {
+    	
         this.employeeRepository = employeeRepository;
         this.googleTokenVerifier = googleTokenVerifier;
         this.jwtService = jwtService;
         this.tokenDenylist = tokenDenylist;
+        this.refreshTokenService = refreshTokenService;
     }
 
-    @Transactional(readOnly = true)
+    @Transactional
     public LoginResponse loginWithGoogle(String idToken) {
         GoogleUser googleUser = googleTokenVerifier.verify(idToken);
 
@@ -65,6 +73,7 @@ public class AuthService {
         log.info("Login: {} as {}", employee.getEmail(), employee.getRole());
         return new LoginResponse(
                 jwtService.generateToken(employee),
+                refreshTokenService.createRefreshToken(employee), // refreshToken setting
                 "Bearer",
                 jwtService.getExpirationSeconds(),
                 EmployeeResponse.from(employee, googleUser.pictureUrl()));
@@ -86,4 +95,33 @@ public class AuthService {
             // Already invalid: nothing to revoke.
         }
     }
+    
+    @Transactional
+    public RefreshTokenResponse refreshToken(String refreshToken) {
+    	// 1. Validate old refresh token and rotate it
+    	
+        RefreshTokenService.RotationResult result =
+                refreshTokenService.rotateRefreshToken(
+                        refreshToken
+                );
+
+        Employee employee = result.employee();
+
+        // 2. Generate new access token
+        String newAccessToken =
+                jwtService.generateToken(employee);
+
+        // 3. Get new refresh token
+        String newRefreshToken = result.refreshToken();
+
+        // 4. Return new token pair
+        RefreshTokenResponse response =
+                new RefreshTokenResponse(
+                        newAccessToken,
+                        newRefreshToken,
+                        jwtService.getExpirationSeconds()
+                );
+        return response;
+    }
+    
 }

@@ -110,9 +110,20 @@ public class GlobalExceptionHandler {
         log.error("Unexpected error on {}", req.getRequestURI(), ex);
         return build(HttpStatus.INTERNAL_SERVER_ERROR, "Something went wrong. Please try again.", req);
     }
+    
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<String> handleInvalidToken(
+            IllegalArgumentException ex) {
+
+        return ResponseEntity
+                .status(401)
+                .body(ex.getMessage());
+    }
 
     private ResponseEntity<ApiError> build(HttpStatus status, String message, HttpServletRequest req) {
         return ResponseEntity.status(status)
                 .body(ApiError.of(status.value(), status.getReasonPhrase(), message, req.getRequestURI()));
     }
+    
+    
 }
