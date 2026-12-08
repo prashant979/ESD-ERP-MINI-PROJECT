@@ -49,44 +49,6 @@ export function AuthProvider({ children }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Auto-logout when the both token expires while the page is open.
-useEffect(() => {
-  if (!employee) return undefined;
-
-  const expiresAt = Number(localStorage.getItem(EXPIRES_KEY) || 0);
-
-  // Refresh 60 seconds before access token expires
-  const msLeft = expiresAt - Date.now() - 60_000;
-
-  const timer = setTimeout(async () => {
-    try {
-      const refreshToken = localStorage.getItem(REFRESH_KEY);
-
-      if (!refreshToken) {
-        throw new Error('Refresh token not found');
-      }
-
-      const response = await authApi.refresh(refreshToken);
-
-      // Store rotated tokens
-      localStorage.setItem(TOKEN_KEY, response.accessToken);
-      localStorage.setItem(REFRESH_KEY, response.refreshToken);
-
-      localStorage.setItem(
-        EXPIRES_KEY,
-        String(Date.now() + response.expiresIn * 1000)
-      );
-
-    } catch (error) {
-      console.error('Token refresh failed:', error);
-
-      clear();
-      window.location.assign('/login?expired=1');
-    }
-  }, Math.max(msLeft, 0));
-
-  return () => clearTimeout(timer);
-}, [employee, clear]);
 
   /** credential = the ID token returned by Google's Sign-In button */
   const loginWithGoogle = useCallback(async (credential) => {

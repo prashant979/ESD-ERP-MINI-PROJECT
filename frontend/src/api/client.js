@@ -83,7 +83,7 @@ client.interceptors.response.use(
           String(Date.now() + response.expiresIn * 1000)
           );
 
-          return accessToken;
+          return response.accessToken;
 
         })().finally(() => {
           refreshPromise = null;
