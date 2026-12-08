@@ -6,11 +6,6 @@ import * as authApi from '../api/authApi.js';
 const AuthContext = createContext(null);
 
 function readStoredEmployee() {
-  const token = localStorage.getItem(TOKEN_KEY);
-  const expiresAt = Number(localStorage.getItem(EXPIRES_KEY) || 0);
-  if (!token || Date.now() >= expiresAt) {
-    return null;
-  }
   try {
     return JSON.parse(localStorage.getItem(EMPLOYEE_KEY));
   } catch {
@@ -23,9 +18,9 @@ export function AuthProvider({ children }) {
   const [checking, setChecking] = useState(Boolean(employee));
 
   const clear = useCallback(() => {
-    localStorage.removeItem(TOKEN_KEY);
+    // localStorage.removeItem(TOKEN_KEY);
     localStorage.removeItem(EMPLOYEE_KEY);
-    localStorage.removeItem(EXPIRES_KEY);
+    // localStorage.removeItem(EXPIRES_KEY);
     setEmployee(null);
   }, []);
 
@@ -53,10 +48,10 @@ export function AuthProvider({ children }) {
   /** credential = the ID token returned by Google's Sign-In button */
   const loginWithGoogle = useCallback(async (credential) => {
     const data = await authApi.loginWithGoogle(credential);
-    localStorage.setItem(TOKEN_KEY, data.accessToken);
+    // localStorage.setItem(TOKEN_KEY, data.accessToken);
     localStorage.setItem(EMPLOYEE_KEY, JSON.stringify(data.employee));
-    localStorage.setItem(EXPIRES_KEY, String(Date.now() + data.expiresIn * 1000));
-    localStorage.setItem(REFRESH_KEY, data.refreshToken)
+    // localStorage.setItem(EXPIRES_KEY, String(Date.now() + data.expiresIn * 1000));
+    // localStorage.setItem(REFRESH_KEY, data.refreshToken)
     setEmployee(data.employee);
     return data.employee;
   }, []);

@@ -32,6 +32,13 @@ public class RefreshTokenService {
         this.refreshExpirationSeconds = refreshExpirationSeconds;
     }
 
+ // RefreshTokenService
+    @Transactional
+    public void revoke(String rawToken) {
+        repository.findByTokenHash(hashToken(rawToken))
+                  .ifPresent(t -> t.setRevoked(true));
+    }
+    
     // Generate a cryptographically secure random token
     private String generateRandomToken() {
 

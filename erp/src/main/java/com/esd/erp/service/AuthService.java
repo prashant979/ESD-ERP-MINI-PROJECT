@@ -124,4 +124,9 @@ public class AuthService {
         return response;
     }
     
+    // AuthService
+    public void logoutByRefreshToken(String rawToken) {
+        refreshTokenService.revoke(rawToken);
+    }
+    
 }
